@@ -1,0 +1,147 @@
+.chroma-grid {
+    --gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    grid-template-rows: repeat(var(--rows, 2), 1fr);
+    gap: var(--gap);
+    position: relative;
+    padding: 20px;
+    background: #000;
+    /* Deep black base */
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+
+/* The global moving spotlight behind the cards */
+
+.chroma-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient( var(--r) circle at var(--x) var(--y), rgba(132, 0, 255, 0.15), transparent 80%);
+}
+
+
+/* Fade layer for when the mouse leaves */
+
+.chroma-fade {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.chroma-card {
+    position: relative;
+    z-index: 3;
+    background: rgba(18, 15, 23, 0.8);
+    /* Dark card background */
+    border-radius: 20px;
+    padding: 1px;
+    /* Space for the border glow */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chroma-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* Individual card mouse-tracking glow */
+
+.chroma-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( 400px circle at var(--mouse-x) var(--mouse-y), var(--card-border), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+}
+
+.chroma-card:hover::before {
+    opacity: 0.2;
+}
+
+.chroma-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.chroma-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) brightness(0.8);
+    transition: all 0.5s ease;
+}
+
+.chroma-card:hover .chroma-img-wrapper img {
+    filter: grayscale(0%) brightness(1);
+    scale: 1.05;
+}
+
+.chroma-info {
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(to top, #120f17, transparent);
+}
+
+.chroma-info .name {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.chroma-info .handle {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--card-border);
+    /* Matches the project theme color */
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 0.1em;
+}
+
+.chroma-info .role {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 1024px) {
+    .chroma-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .chroma-grid {
+        grid-template-columns: 1fr;
+    }
+    .chroma-info .name {
+        font-size: 1.2rem;
+    }
+}

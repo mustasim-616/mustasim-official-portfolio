@@ -1,0 +1,125 @@
+/* This part handles the "Glass" look of the main bar */
+
+.pill-nav-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    pointer-events: none;
+    /* Let clicks pass through to background if needed */
+}
+
+.pill-nav {
+    position: fixed;
+    top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    pointer-events: auto;
+    /* Re-enable clicks for the nav itself */
+}
+
+
+/* The Logo styling */
+
+.pill-logo {
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+}
+
+.pill-logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+
+/* The List of links */
+
+.pill-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+}
+
+
+/* THE MAGIC PILL BUTTONS */
+
+.pill {
+    position: relative;
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 100px;
+    text-decoration: none;
+    overflow: hidden;
+    /* Crucial: Hides the bubble until it grows */
+    background: var(--pill-bg, #00000000);
+    border: 1px solid rgba(21, 15, 15, 0.904);
+    cursor: pointer;
+}
+
+
+/* The Bubble that GSAP animates */
+
+.hover-circle {
+    position: absolute;
+    left: 50%;
+    background: var(--base, #ffffff);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* Handles the text sliding up effect */
+
+.label-stack {
+    position: relative;
+    display: block;
+    height: 20px;
+    /* Adjust based on your font size */
+    overflow: hidden;
+    z-index: 1;
+}
+
+.pill-label,
+.pill-label-hover {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    transition: color 0.3s ease;
+}
+
+.pill-label {
+    color: var(--pill-text, #fff);
+}
+
+.pill-label-hover {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    color: var(--hover-text, #000000);
+    opacity: 0;
+    /* Hidden by default, GSAP will show it */
+}
+
+
+/* Responsive: Hide desktop nav on small screens if you want */
+
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+    .mobile-only {
+        display: block;
+    }
+}

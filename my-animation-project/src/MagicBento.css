@@ -1,0 +1,82 @@
+/* --- The Main Grid Container --- */
+
+.card-grid {
+    display: grid;
+    /* This creates 3 equal columns on desktop */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* --- The Individual Cards --- */
+
+.magic-bento-card {
+    position: relative;
+    border-radius: 24px;
+    padding: 30px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #120F17;
+    /* Dark background for the card */
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.magic-bento-card:hover {
+    border-color: rgba(132, 0, 255, 0.5);
+    /* Purple border on hover */
+}
+
+
+/* --- Text Styling --- */
+
+.magic-bento-card__title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+    z-index: 5;
+}
+
+.magic-bento-card__description {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 10px;
+    z-index: 5;
+}
+
+.magic-bento-card__label {
+    background: rgba(132, 0, 255, 0.2);
+    color: rgb(180, 100, 255);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 5;
+}
+
+
+/* --- Responsive Layout --- */
+
+@media (max-width: 1100px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns for tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        /* 1 column for mobile */
+    }
+}
